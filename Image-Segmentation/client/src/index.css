@@ -1,0 +1,49 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Neon glow effect for elements */
+.neon-glow {
+  filter: drop-shadow(0 0 5px theme('colors.neonPink'))
+          drop-shadow(0 0 10px theme('colors.neonPink'))
+          drop-shadow(0 0 15px theme('colors.neonCyan'));
+}
+
+/* Neon glow specifically for text (used for title) */
+.neon-text-glow {
+  filter: drop-shadow(0 0 2px theme('colors.neonPink'))
+          drop-shadow(0 0 3px theme('colors.neonPink'))
+          drop-shadow(0 0 4px theme('colors.neonCyan'));
+  text-shadow: 0 0 2px theme('colors.neonPink'),
+               0 0 3px theme('colors.neonPink'),
+               0 0 4px theme('colors.neonCyan');
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.8) 20%, rgba(34, 211, 238, 0.4) 60%, transparent);
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.cursor-hover {
+  transform: scale(1.5);
+  background: radial-gradient(circle, rgba(236, 72, 153, 1) 20%, rgba(34, 211, 238, 0.6) 60%, transparent);
+}
+
+
+canvas {
+  background: #000;
+  
+}
+
+/* Ensure body doesn't show default cursor */
+body {
+  cursor: none;
+}
